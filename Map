@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Costa Connect Navigator</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    select, button {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+    }
+
+    .box {
+      margin-top: 20px;
+      padding: 20px;
+      border: 2px solid #333;
+      border-radius: 10px;
+      background: #1c1c1c;
+    }
+
+    #toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #333;
+      padding: 10px 20px;
+      border-radius: 8px;
+      opacity: 0;
+      transition: opacity 1s;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Costa Connect Navigator</h1>
+
+<div id="toast">
+This website is early access. Only transport routes are supported.
+Walking routes are not calculated.
+</div>
+
+<select id="start">
+  <option>Aeropuerto</option>
+  <option>Estación Central</option>
+  <option>The Mountain</option>
+  <option>Costa Sole Norte</option>
+  <option>Costa Sole Sur</option>
+</select>
+
+<select id="end">
+  <option>Aeropuerto</option>
+  <option>Estación Central</option>
+  <option>The Mountain</option>
+  <option>Costa Sole Norte</option>
+  <option>Costa Sole Sur</option>
+</select>
+
+<br>
+<button onclick="findRoute()">Find Route</button>
+
+<div class="box" id="output"></div>
+
+<script>
+const routes = {
+
+  "Aeropuerto-Estación Central": [
+    "Take CS2 to Estación Central"
+  ],
+
+  "Estación Central-Aeropuerto": [
+    "Take CS2 to Aeropuerto"
+  ],
+
+  "Estación Central-Costa Sole Sur": [
+    "Take CS1 to Costa Sole Sur"
+  ],
+
+  "Costa Sole Sur-Estación Central": [
+    "Take CS1 to Estación Central"
+  ],
+
+  "Estación Central-Costa Sole Norte": [
+    "Take CS1 to Costa Sole Norte"
+  ],
+
+  "Costa Sole Norte-Estación Central": [
+    "Take CS1 to Estación Central"
+  ],
+
+  "Aeropuerto-The Mountain": [
+    "Take E13 to The Mountain"
+  ],
+
+  "The Mountain-Aeropuerto": [
+    "Take E13 to Aeropuerto (via Estación Central)"
+  ],
+
+  "The Mountain-Costa Sole Norte": [
+    "Take E13 to Costa Sole Norte"
+  ]
+
+};
+
+let steps = [];
+let stepIndex = 0;
+
+function findRoute() {
+  let s = document.getElementById("start").value;
+  let e = document.getElementById("end").value;
+
+  let key = s + "-" + e;
+
+  steps = routes[key] || ["No route found yet (update v1.1)"];
+  stepIndex = 0;
+
+  showStep();
+}
+
+function showStep() {
+  document.getElementById("output").innerHTML =
+    "<h2>Step:</h2><p>" + steps[stepIndex] + "</p>" +
+    "<button onclick='nextStep()'>I arrived</button>";
+}
+
+function nextStep() {
+  stepIndex++;
+  if (stepIndex < steps.length) {
+    showStep();
+  } else {
+    document.getElementById("output").innerHTML = "<h2>Arrived 🎉</h2>";
+  }
+}
+
+window.onload = () => {
+  let toast = document.getElementById("toast");
+  toast.style.opacity = 1;
+  setTimeout(() => toast.style.opacity = 0, 4000);
+};
+</script>
+
+</body>
+</html>
